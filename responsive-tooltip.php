@@ -3,7 +3,7 @@
    Plugin Name: Responsive Mobile-Friendly Tooltip
    Plugin URI: https://github.com/ItayXD/responsive-tooltip
    Description: Responsive and mobile-friendly tooltip to present tiny amount of hidden content - the tip.
-   Version: 1.6.6
+   Version: 1.6.7
    Author: ItayXD
    Author URI: itayxd.com
    License: GPLv2 or later
@@ -17,15 +17,16 @@ function RMFtooltip_shortcode_function($atts, $content = null) {
 		'invert' => false,// deprecated
 	), $atts));
 
-	// deprecated
 	if ($invert) {
 		list ($tip, $hover) = array ($hover, $tip);
 	}
-	//deprecated
+
 	if ($content && ($tip || $hover)) {
+		$tip = wp_kses_post( $tip );
 		$content = do_shortcode( $content );
-		
-		if ($hover) { // swap tip/content
+		$content = wp_kses_post( $content );
+
+		if ($hover) {
 			list ($tip, $content) = array ($content, $hover);
 		}
 
@@ -84,7 +85,7 @@ function RMFtooltip_admin__stylesheet() {
    wp_enqueue_style( 'RMFtooltip-admin-css' );
 }
 /*-------------------- Version Handling --------------------*/
-$c_version = 1.66; // Current version
+$c_version = 1.67; // Current version
 $o_version = get_option('RMFtooltip_version'); //Gets old version
 if ( $c_version > $o_version ) {
    update_option('RMFtooltip_version', $c_version);

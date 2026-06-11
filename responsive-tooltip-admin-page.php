@@ -43,11 +43,12 @@ function RMFtooltip_admin_init(){
 	        'sanitize_callback' => 'RMFtooltip_input_processor'
 	);
 	register_setting( 'RMFtooltip_style_settings', 'RMFtooltip_style_settings', $defaults ); //Does all the saving =D
-		function RMFtooltip_input_processor ($input) { //Process user data
+		function RMFtooltip_input_processor ($input) {
 			global $RMFtooltip_style_settings;
-			if ( $input['chkbx_use_custom_css'] == 'on' && empty($input['textarea_css'])) { //Makes sure the textarea isn't empty if it suppose to be full 
-				add_settings_error( 'textarea_css', 'textarea_css_empty', "You haven't entered any CSS code, either enter some code or uncheck the use custom CSS box. Your settings will NOT be saved." ); //Output an error
-				return $RMFtooltip_style_settings; //Save the old settings again since invalid settings has been entred
+			$input['textarea_css'] = wp_strip_all_tags( $input['textarea_css'] );
+			if ( $input['chkbx_use_custom_css'] == 'on' && empty($input['textarea_css'])) {
+				add_settings_error( 'textarea_css', 'textarea_css_empty', "You haven't entered any CSS code, either enter some code or uncheck the use custom CSS box. Your settings will NOT be saved." );
+				return $RMFtooltip_style_settings;
 			}
 			/*----------Save css to file------------*/
 			if ($input['chkbx_use_custom_css'] == 'on') {

@@ -76,12 +76,12 @@ var RMFtooltip;
 			inputs.text.val('');
 		},
 		update: function update () {
-			/*var attrs = RMFtooltip.getAttrs(),
-				link, text;*/
 			RMFtooltip.close();
 			editor.focus();
 			if (RMFtooltip_text != null && RMFtooltip_text != '' && RMFtooltip_tip != null && RMFtooltip_tip != ''){
-				editor.execCommand('mceInsertContent', false, '[tooltip tip="'+RMFtooltip_tip+'"]'+RMFtooltip_text+'[/tooltip]');
+				var safeTip = RMFtooltip_tip.replace(/"/g, '&quot;').replace(/\]/g, '&#93;');
+				var safeText = RMFtooltip_text.replace(/"/g, '&quot;').replace(/\[/g, '&#91;').replace(/\]/g, '&#93;');
+				editor.execCommand('mceInsertContent', false, '[tooltip tip="'+safeTip+'"]'+safeText+'[/tooltip]');
 			}
 			editor.nodeChanged();
 		},
@@ -111,7 +111,7 @@ var RMFtooltip;
 				author : 'ItayXD',
 				authorurl : 'itayxd.com',
 				infourl : 'https://github.com/ItayXD/responsive-tooltip',
-				version : "1.6.6"
+				version : "1.6.7"
 			};
 		}
 	});
